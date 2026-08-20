@@ -9,8 +9,8 @@ kaydedilen ürünün sepette görünmesiyle sınırlıdır.
 
 ## Ön koşullar
 
-- JDK 17 veya üzeri
-- Maven 3.9.11 veya üzeri
+- Java SDK 11 veya üzeri
+- Maven
 - Gauge ve Gauge Java eklentisi
 - Google Chrome
 - Yalnızca bu test için ayrılmış bir Hepsiburada hesabı
@@ -58,34 +58,15 @@ mevcut scroll konumunu korur.
 
 ## Güvenli hata davranışı
 
-Hepsiburada `N1E2` gibi bir giriş hatası veya CAPTCHA/güvenlik doğrulaması
-döndürürse test otomatik tekrar ya da aşma girişiminde bulunmadan durur. Böyle
-bir durumda aynı test hesabıyla standart Chrome üzerinden manuel girişi
-doğrulayın; hesap veya servis sorunu çözülmeden sepet adımlarını çalıştırmayın.
-Başarısızlık ekran görüntülerinde giriş alanları temizlenir. Güvenli tarayıcı
-görüntüsü alınamazsa masaüstü yerine nötr bir hata görseli rapora eklenir.
-
-Ana sayfa açıldığında `#hb-accept-all` kimlikli **Kabul Et** kontrolü kısa explicit
-wait ile aranır ve diğer işlemlerden önce tıklanır. Efilli bileşeni shadow DOM
-içinde oluşturduğunda kontrol shadow root içinde de aranır. Giriş/e-posta
-sayfasına geçildiğinde aynı kontrol yeniden yapılır; görünürse kimlik bilgileri
-yazılmadan önce kabul edilir. E-posta ve şifre yazıldıktan sonra **Giriş yap**
-düğmesine tıklamadan önce tam 1 saniye beklenir ve sayfa kaydırılmadan o anda
-görünür olan düğmeye tıklanır. Giriş doğrulamasından sonra
-**Hesabım** alanına tekrar tıklanmaz veya odaklanılmaz; doğrudan arama alanına
-tıklanır. Arama alanına tıklandıktan sonra `bilgisayar` yazılmadan önce tam 1 saniye
-beklenir. Sonuç kartı hazır olduğunda scroll işleminden önce 1 saniye, hedef ürün
-ekranda göründükten sonra da 1 saniye beklenerek ürün bağlantısına tıklanır.
-Ürün detayında **Sepete ekle** tıklandıktan sonra açılan penceredeki
-**Sepete git** düğmesi kullanılır; header sepet bağlantısına dönmek için yukarı
-scroll yapılmaz. Ürün detay sayfasının tamamen yüklenmesi ve butonun scroll
-sonrasında 2 saniye stabil kalması beklenir. Sepete ekleme penceresi tembel
-yüklendiği için **Sepete git** düğmesi görünmeden ilgili adım tamamlanmaz; bu
-pencere için en az 45 saniyelik üst bekleme sınırı uygulanır.
-
-Proje, Chrome'un standart otomasyon bilgi çubuğunu ve WebDriver otomasyon
-işaretlerini azaltan başlangıç seçeneklerini kullanır. Sahte user-agent kullanmaz
-ve CAPTCHA/anti-bot kontrollerini aşmaya çalışmaz. Bu tür kontroller Hepsiburada
-tarafından gösterilirse senaryo güvenli biçimde durur. Yanlış pozitif devam ederse
-ayrılmış test hesabını normal Chrome'da manuel olarak doğrulayın ve yetkili bir
-test ortamı ya da destek kanalı kullanın.
+Bot Tespiti ve CAPTCHA Davranışı: Hepsiburada tarafından N1E2 giriş hatası, CAPTCHA veya ek bir güvenlik doğrulaması tetiklenirse, senaryo bu engelleri aşmaya çalışmadan güvenli şekilde sonlanır. Bu durumda test hesabı standart bir Chrome tarayıcısında manuel olarak doğrulanmalı; hesap veya servis kaynaklı problem giderilmeden sepet akışları koşturulmamalıdır.
+Gizlilik ve Raporlama Güvenliği: Testin başarısız olması durumunda alınan ekran görüntülerinde hassas giriş alanları (e-posta/şifre) otomatik olarak temizlenir. Güvenli tarayıcı ekran görüntüsü üretilemediği senaryolarda masaüstü görüntüsü yerine rapora nötr bir hata görseli eklenir.
+Tarayıcı Yapılandırması: Chrome oturumu, otomasyon bilgi çubuğunu ve standart WebDriver bayraklarını minimum seviyede tutacak başlangıç argümanlarıyla açılır. Sahte User-Agent tanımları yapılmaz; anti-bot mekanizmalarını manipüle etmeye yönelik adımlardan kaçınılır.
+Senaryo İçi Bekleme, Shadow DOM ve UI Aksiyon Kuralları
+Çerez Yönetimi (Shadow DOM Desteği): Ana sayfa açıldığında #hb-accept-all tanımlayıcılı çerez onay butonu kısa süreli Explicit Wait ile taranır ve diğer aksiyonlardan önce tıklanır. Efilli kütüphanesinin butonu Shadow DOM içine alması ihtimaline karşın element Shadow Root üzerinden de aranır. Giriş sayfasına yönlenildiğinde aynı kontrol tekrarlanır.
+Stabilite Beklemeleri:
+E-posta ve şifre girişinden sonra "Giriş yap" butonuna tıklanmadan önce 1 saniyelik stabilizasyon süresi tanınır ve buton kaydırma yapılmadan tetiklenir.
+Başarılı giriş sonrası "Hesabım" alanına tekrar odaklanılmaz; doğrudan arama kutusuna tıklanır ve bilgisayar ifadesi yazılmadan önce 1 saniye beklenir.
+Arama sonuçları listelendiğinde kaydırma öncesinde ve hedef ürün ekrana odaklandıktan sonra 1'er saniyelik bekleme uygulanır.
+Ürün Detay ve Sepet Akışı:
+Ürün detay sayfasının DOM yapısı oturduktan ve ilgili buton 2 saniye stabil kaldıktan sonra "Sepete ekle" aksiyonu gerçekleştirilir.
+Tıklama sonrası açılan modal penceredeki lazy-load yüklenen "Sepete git" butonunun hazır olması için maksimum 45 saniyeye kadar dinamik bekleme yapılır; üst menüye kaydırma yapılmadan doğrudan bu buton üzerinden sepete gidilir.
