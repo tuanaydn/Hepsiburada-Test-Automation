@@ -1,0 +1,14 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="Hepsiburada E2E" type="Application" factoryName="Application">
+    <envs>
+      <env name="HB_EMAIL" value="deneme1056@outlook.com" />
+      <env name="HB_PASSWORD" value="Bubirdenemedir1056." />
+    </envs>
+    <option name="MAIN_CLASS_NAME" value="com.virgosol.HepsiburadaTestLauncher" />
+    <module name="hepsiburada-ui-test" />
+    <option name="VM_PARAMETERS" value="-Dfile.encoding=UTF-8 -Dstdout.encoding=UTF-8 -Dstderr.encoding=UTF-8" />
+    <method v="2">
+      <option name="Make" enabled="true" />
+    </method>
+  </configuration>
+</component>

@@ -1,0 +1,24 @@
+# Ayrılmış test hesabıyla giriş yap ve kullanıcı bilgisini doğrula
+* Test için Chrome tarayıcısını aç
+* Hepsiburada ana sayfasını aç ve üst menünün yüklenmesini bekle
+* Üst menüdeki Hesabım alanını aç
+* Hesabım menüsündeki Giriş yap bağlantısına tıkla
+* Ortam değişkenlerindeki e-posta ve şifreyi giriş alanlarına kontrollü hızla yaz
+* Sayfayı kaydırmadan görünür Giriş yap düğmesine tıkla
+* Üst menüde oturum açan kullanıcı bilgisinin göründüğünü doğrula
+
+# <aranan> ürününü ara, sonuçları doğrula ve ikinci görsel satırın ilk ürününü aç
+* Üst menüdeki arama alanına tıkla ve yazmadan önce 1 saniye bekle
+* Arama alanına <aranan> yaz ve Enter tuşuyla aramayı başlat
+* <aranan> başlığını ve ürün kartlarını gösteren arama sonuçlarının geldiğini doğrula
+* Görsel ürün ızgarasının ikinci satır birinci sütunundaki ürün başlık bağlantısına kaydırıp tıkla
+
+# Açılan ürün detayından sepete ekle ve bildirim penceresinden sepete git
+* Ürün detayındaki Sepete ekle düğmesine tıkla
+* Açılan sepete ekleme penceresindeki Sepete git düğmesine tıkla
+
+# Seçilen ürünün sepet listesinde bulunduğunu doğrula
+* Seçilen ürünün sepet listesinde göründüğünü doğrula
+
+# Testin eklediği tek ürün adedini kaldır ve sepeti başlangıç durumuna döndür
+* Testin eklediği tek ürün adedini kaldır ve sepet sayısını başlangıç değerine döndür
